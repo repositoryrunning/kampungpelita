@@ -2021,18 +2021,88 @@ async function handleSaveUser(e) {
 async function promptResetPasswordById(userId) {
   const u = findUserById_(userId);
   if (!u) return;
-  const { value: newPass } = await Swal.fire({
-    title: 'Reset Password: ' + u.username,
-    input: 'password',
-    inputLabel: 'Masukkan password baru (minimal 8 karakter, kombinasi huruf & angka)',
+
+  const { value: newPass, isConfirmed } = await Swal.fire({
+    title: 'Reset Password',
+    html: `
+      <div class="text-start px-2">
+        <div class="text-center small text-muted mb-3">
+          Akun: <code class="fw-semibold">${esc(u.username)}</code> &bull; ${esc(u.nama || '-')}
+        </div>
+        <label for="swal-reset-pass" class="form-label small fw-semibold text-dark mb-1">
+          Password Baru
+        </label>
+        <div class="input-group">
+          <input
+            type="password"
+            id="swal-reset-pass"
+            class="form-control"
+            placeholder="Masukkan password baru..."
+            autocomplete="new-password"
+          >
+          <button
+            type="button"
+            id="swal-toggle-pass"
+            class="btn btn-outline-secondary"
+            title="Lihat / Sembunyikan Password"
+            tabindex="-1"
+          >
+            <i class="bi bi-eye" id="swal-toggle-pass-icon"></i>
+          </button>
+        </div>
+        <div class="form-text mt-2" style="font-size: 0.78rem;">
+          Minimal 8 karakter, wajib kombinasi huruf dan angka.
+        </div>
+      </div>
+    `,
+    width: 440,
+    focusConfirm: false,
     showCancelButton: true,
-    confirmButtonColor: '#0d8f9f'
+    confirmButtonText: 'Simpan Password',
+    cancelButtonText: 'Batal',
+    confirmButtonColor: '#0d8f9f',
+    cancelButtonColor: '#6c757d',
+    didOpen: () => {
+      const inp = document.getElementById('swal-reset-pass');
+      const btn = document.getElementById('swal-toggle-pass');
+      const ico = document.getElementById('swal-toggle-pass-icon');
+
+      if (inp) {
+        inp.focus();
+        inp.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            Swal.clickConfirm();
+          }
+        });
+      }
+
+      if (btn && inp && ico) {
+        btn.addEventListener('click', () => {
+          const isHidden = inp.type === 'password';
+          inp.type = isHidden ? 'text' : 'password';
+          ico.className = isHidden ? 'bi bi-eye-slash' : 'bi bi-eye';
+          inp.focus();
+        });
+      }
+    },
+    preConfirm: () => {
+      const inp = document.getElementById('swal-reset-pass');
+      const val = inp ? inp.value : '';
+      if (!val) {
+        Swal.showValidationMessage('Password baru wajib diisi.');
+        return false;
+      }
+      if (!isStrongPasswordClient(val)) {
+        Swal.showValidationMessage('Minimal 8 karakter dan wajib kombinasi huruf serta angka.');
+        return false;
+      }
+      return val;
+    }
   });
-  if (!newPass) return;
-  if (!isStrongPasswordClient(newPass)) {
-    notify('warning', 'Password Lemah', 'Password baru minimal 8 karakter dan wajib mengandung kombinasi huruf serta angka.');
-    return;
-  }
+
+  if (!isConfirmed || !newPass) return;
+
   try {
     const res = await runServer('resetUserPassword', APP_STATE.token, u.id, newPass);
     if (handleSessionExpiredIfNeeded(res)) return;
