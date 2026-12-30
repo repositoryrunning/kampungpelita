@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Informasi Pengaduan Masyarakat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       1. HALAMAN PUBLIK (LANDING PAGE MASYARAKAT)
+       ========================================================= -->
+  <div id="public-wrapper">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-landing sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-3 text-decoration-none" href="javascript:void(0)" onclick="showPublicPage('sec-beranda')">
+          <img id="pub-logo" src="" alt="Logo" class="logo-img d-none">
+          <svg id="pub-logo-svg" xmlns="http://www.w3.org/2000/svg" width="40" height="52" viewBox="244 0 536 724" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22)); flex-shrink:0;">
+            <defs>
+              <linearGradient id="green" x2="0" y2="1"><stop stop-color="#00ad38"/><stop offset="1" stop-color="#009b31"/></linearGradient>
+              <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffb14e"/><stop offset="1" stop-color="#ed8b35"/></linearGradient>
+              <pattern id="waves" width="42" height="12" patternUnits="userSpaceOnUse"><path d="M-10 6 Q0 -2 10 6 T30 6 T50 6" fill="none" stroke="white" stroke-width="3"/></pattern>
+              <g id="chainH"><rect x="0" y="0" width="55" height="34" rx="17" fill="none" stroke="#202020" stroke-width="9"/><rect x="0" y="0" width="55" height="34" rx="17" fill="none" stroke="url(#gold)" stroke-width="7"/></g>
+              <g id="chainV"><rect x="0" y="0" width="34" height="55" rx="17" fill="none" stroke="#202020" stroke-width="9"/><rect x="0" y="0" width="34" height="55" rx="17" fill="none" stroke="url(#gold)" stroke-width="7"/></g>
+            </defs>
+            <path d="M249 0 H776 V469 C776 601 660 719 513 723 C366 719 249 601 249 469 Z" fill="#111" stroke="#555" stroke-width="2"/>
+            <path d="M254 6 H770 V469 C770 597 657 713 513 717 C369 713 255 597 255 469 Z" fill="url(#green)" stroke="#080808" stroke-width="3"/>
+            <g><use href="#chainH" x="276" y="27"/><use href="#chainH" x="322" y="27"/><use href="#chainH" x="366" y="27"/><use href="#chainH" x="411" y="27"/><use href="#chainH" x="454" y="27"/><use href="#chainH" x="497" y="27"/><use href="#chainH" x="539" y="27"/><use href="#chainH" x="582" y="27"/><use href="#chainH" x="625" y="27"/><use href="#chainH" x="668" y="27"/><use href="#chainH" x="711" y="27"/></g>
+            <g><use href="#chainV" x="274" y="48"/><use href="#chainV" x="274" y="103"/><use href="#chainV" x="274" y="158"/><use href="#chainV" x="274" y="213"/><use href="#chainV" x="274" y="268"/><use href="#chainV" x="274" y="323"/><use href="#chainV" x="274" y="378"/><use href="#chainV" x="274" y="433"/><use href="#chainV" x="718" y="48"/><use href="#chainV" x="718" y="103"/><use href="#chainV" x="718" y="158"/><use href="#chainV" x="718" y="213"/><use href="#chainV" x="718" y="268"/><use href="#chainV" x="718" y="323"/><use href="#chainV" x="718" y="378"/><use href="#chainV" x="718" y="433"/></g>
+            <g fill="none" stroke-linecap="round"><path d="M284 480 Q291 585 383 646 Q512 713 644 648 Q729 600 742 478" stroke="#222" stroke-width="12"/><path d="M284 480 Q291 585 383 646 Q512 713 644 648 Q729 600 742 478" stroke="#ee993c" stroke-width="7" stroke-dasharray="34 13"/></g>
+            <path d="M513 81 L525 110 L555 110 L530 128 L540 158 L513 140 L486 158 L496 128 L471 110 L501 110 Z" fill="#f6a143" stroke="#171717" stroke-width="2"/>
+            <g stroke="#ddd" stroke-width="4" fill="none"><path d="M352 173 L352 470 M366 173 L400 470"/><path d="M653 173 L620 470 M670 173 L677 470"/><path d="M355 184 L323 231 M355 184 L340 259 M355 184 L357 287 M355 184 L378 319 M355 184 L400 350 M355 184 L420 382 M355 184 L439 410"/><path d="M654 184 L699 231 M654 184 L682 259 M654 184 L661 287 M654 184 L641 319 M654 184 L620 350 M654 184 L600 382 M654 184 L580 410"/></g>
+            <g fill="#f7f7f7" stroke="#161616" stroke-width="2.5"><path d="M346 163 L355 158 L363 469 L340 469 Z"/><path d="M357 162 L366 169 L399 469 L382 469 Z"/><path d="M644 169 L653 158 L644 469 L625 469 Z"/><path d="M657 158 L668 164 L684 469 L665 469 Z"/><path d="M347 161 L357 165 L356 186 L347 180 Z"/><path d="M365 163 L376 170 L376 190 L365 184 Z"/><path d="M644 165 L653 160 L657 184 L646 189 Z"/><path d="M665 165 L676 171 L675 191 L665 185 Z"/></g>
+            <path d="M350 397 Q512 381 675 398 L678 410 Q510 393 351 410 Z" fill="#f5f5f5" stroke="#111" stroke-width="2"/>
+            <path d="M506 194 Q493 220 507 248 L398 428 L613 431 Q601 344 513 249 Q506 230 506 194 Z" fill="#fff000" stroke="#161616" stroke-width="2.5"/>
+            <path d="M515 255 Q590 328 612 430 L522 426 Z" fill="#ffec00" stroke="#111" stroke-width="1.5"/>
+            <path d="M505 190 Q496 211 507 230 Q516 246 508 267 Q501 288 512 308 Q520 329 510 351 Q501 374 514 398 L524 420 L534 399 Q529 382 530 362 Q536 342 525 320 Q514 297 520 274 Q526 254 513 234 Q505 214 505 190 Z" fill="#191919" stroke="#a64b17" stroke-width="2"/>
+            <path d="M514 251 Q502 280 514 306 Q522 332 515 356 Q513 377 520 395 Q525 367 531 352 Q530 329 521 307 Q514 284 514 251 Z" fill="#e87827"/>
+            <path d="M520 374 Q508 395 511 421 L522 445 L531 417 Q526 399 533 383 Z" fill="#101010"/>
+            <path d="M398 429 Q505 436 614 430 Q608 461 578 468 L435 468 Q405 463 398 429 Z" fill="#101010" stroke="#111" stroke-width="3"/>
+            <path d="M399 430 Q506 436 614 430 Q573 425 543 426 Q472 433 399 430 Z" fill="#e72b1d"/>
+            <path d="M404 439 Q458 450 507 439 Q560 428 609 437 Q579 456 551 459 L431 458 Z" fill="#00a83d" stroke="#111" stroke-width="1.5"/>
+            <path d="M324 454 Q390 477 512 475 Q640 476 700 452 L690 497 Q635 522 512 516 Q386 522 336 496 Z" fill="#078ac0" stroke="#111" stroke-width="2"/>
+            <path d="M330 460 Q390 486 512 481 Q635 485 695 458 L684 495 Q619 518 512 511 Q393 516 341 492 Z" fill="url(#waves)"/>
+            <path d="M324 452 Q349 490 378 510 L343 501 L326 516 L376 538 L434 516 L429 495 L380 485 Q347 467 324 452 Z" fill="#e32620" stroke="#111" stroke-width="2.5"/>
+            <path d="M700 452 Q675 490 646 510 L681 501 L698 516 L647 538 L591 516 L597 495 L645 485 Q677 467 700 452 Z" fill="#e32620" stroke="#111" stroke-width="2.5"/>
+            <path d="M378 512 Q512 550 646 512 L665 568 Q512 612 362 566 Z" fill="#e32620" stroke="#111" stroke-width="3"/>
+            <text x="514" y="575" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" text-anchor="middle" fill="white" letter-spacing="0.5">BATAM</text>
+          </svg>
+          <div class="lh-sm">
+            <div class="brand-title">Layanan<span class="brand-accent"> Pengaduan</span></div>
+            <div class="brand-sub app-agency-name">Layanan Masyarakat</div>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#pubNav" aria-label="Buka navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="pubNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 gap-xl-3 mt-3 mt-lg-0">
+            <li class="nav-item"><a class="nav-link active" data-sec="sec-beranda" onclick="showPublicPage('sec-beranda')">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" data-sec="sec-pelaporan" onclick="showPublicPage('sec-pelaporan')">Pelaporan</a></li>
+            <li class="nav-item"><a class="nav-link" data-sec="sec-jenis-pengaduan" onclick="showPublicPage('sec-jenis-pengaduan')">Jenis Pengaduan</a></li>
+            <li class="nav-item"><a class="nav-link" data-sec="sec-form" onclick="showPublicPage('sec-form')">Buat Pengaduan</a></li>
+            <li class="nav-item"><a class="nav-link" data-sec="sec-cek-status" onclick="showPublicPage('sec-cek-status')">Cek Status</a></li>
+            <li class="nav-item"><a class="nav-link" data-sec="sec-kontak" onclick="showPublicPage('sec-kontak')">Informasi &amp; Kontak</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- KONTEN UTAMA LANDING PAGE -->
+    <main id="sec-beranda">
+      <!-- HERO -->
+      <div class="landing-hero-wrap">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <div class="hero-eyebrow mb-2">
+                LAPOR <i class="bi bi-arrow-right mx-1"></i> VERIFIKASI <i class="bi bi-arrow-right mx-1"></i> SELESAI
+              </div>
+              <h1 class="hero-title mb-3">
+                Suara Anda<br>
+                <span class="text-accent-teal">Prioritas Kami</span>
+              </h1>
+              <p class="text-muted fs-6 mb-4" style="max-width: 500px; line-height: 1.7;">
+                Portal resmi <span class="app-agency-name fw-semibold">Layanan Pengaduan Masyarakat</span>. Sampaikan keluhan, aspirasi, atau laporan pelayanan secara cepat, transparan, dan terpantau dengan nomor tiket otomatis.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <button class="btn btn-teal-pill" onclick="showPublicPage('sec-form')">
+                  Buat Pengaduan <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+                <button class="btn btn-outline-teal-pill" onclick="showPublicPage('sec-cek-status')">
+                  <i class="bi bi-search me-1"></i> Cek Status Tiket
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="hero-visual-stage px-lg-3">
+                <div class="hero-float-badge hero-float-top">
+                  <span class="rounded-circle d-inline-flex align-items-center justify-content-center text-white" style="width:32px;height:32px;background:#0d8f9f;">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                  </span>
+                  <div class="lh-sm">
+                    <div>Respon Cepat</div>
+                    <small class="text-muted fw-normal">Notifikasi WA Otomatis</small>
+                  </div>
+                </div>
+
+                <div class="hero-main-card">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                      <small class="opacity-75 text-uppercase" style="letter-spacing:1px;font-size:0.7rem;">Alur Penanganan Digital</small>
+                      <h5 class="fw-bold mb-0">Sistem Pengaduan Terpadu</h5>
+                    </div>
+                  </div>
+
+                  <div class="d-grid gap-2 mb-3">
+                    <div class="hero-mini-step d-flex align-items-center gap-3">
+                      <span class="badge bg-info text-dark rounded-circle p-2">01</span>
+                      <div class="small">
+                        <div class="fw-bold">Kirim Laporan &amp; Foto Lokasi</div>
+                        <div class="opacity-75">Tandai lokasi Google Maps &amp; unggah 3–5 foto kejadian.</div>
+                      </div>
+                    </div>
+                    <div class="hero-mini-step d-flex align-items-center gap-3">
+                      <span class="badge bg-warning text-dark rounded-circle p-2">02</span>
+                      <div class="small">
+                        <div class="fw-bold">Terima Nomor Tiket Unik</div>
+                        <div class="opacity-75">Petugas langsung menerima notifikasi WhatsApp.</div>
+                      </div>
+                    </div>
+                    <div class="hero-mini-step d-flex align-items-center gap-3">
+                      <span class="badge bg-success text-white rounded-circle p-2">03</span>
+                      <div class="small">
+                        <div class="fw-bold">Pantau Progres Real-Time</div>
+                        <div class="opacity-75">Lihat catatan tindak lanjut hingga pengaduan selesai.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-float-badge hero-float-bottom">
+                  <span class="rounded-circle d-inline-flex align-items-center justify-content-center text-white" style="width:32px;height:32px;background:#10b981;">
+                    <i class="bi bi-lock-fill"></i>
+                  </span>
+                  <div class="lh-sm">
+                    <div>Privasi Terjaga</div>
+                    <small class="text-muted fw-normal">Identitas Pelapor Disamarkan</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING STATS BAR (LIVE DATA) -->
+      <div class="container">
+        <div class="floating-stats-bar">
+          <div class="row g-3 align-items-center">
+            <div class="col-6 col-lg-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="fstat-icon"><i class="bi bi-people-fill"></i></div>
+                <div>
+                  <div id="pub-st-total" class="fstat-num">0</div>
+                  <div class="small text-muted">Total Laporan</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="fstat-icon"><i class="bi bi-check-circle-fill"></i></div>
+                <div>
+                  <div id="pub-st-selesai" class="fstat-num">0</div>
+                  <div class="small text-muted">Selesai Ditangani</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="fstat-icon"><i class="bi bi-clock-history"></i></div>
+                <div>
+                  <div id="pub-st-proses" class="fstat-num">0</div>
+                  <div class="small text-muted">Sedang Diproses</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="fstat-icon"><i class="bi bi-star-fill"></i></div>
+                <div>
+                  <div id="pub-st-rate" class="fstat-num">0%</div>
+                  <div class="small text-muted">Tingkat Penyelesaian</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATISTIK PELAPORAN (GRAFIK BATANG) -->
+      <div id="sec-pelaporan" class="container py-5" style="scroll-margin-top: 95px;">
+        <div class="text-center mb-4">
+          <div class="sec-eyebrow mb-1">TRANSPARANSI PUBLIK</div>
+          <h2 class="sec-heading mb-2">
+            Statistik Pelaporan Masyarakat<br>
+            <span class="text-accent-teal">Dalam Bentuk Grafik</span>
+          </h2>
+          <p class="text-muted small mx-auto" style="max-width:560px;">
+            Data rekapitulasi pengaduan yang masuk dan diselesaikan diperbarui secara otomatis dari basis data layanan untuk menjamin keterbukaan informasi.
+          </p>
+        </div>
+
+        <div class="chart-showcase-card">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+              <h6 id="pub-chart-title" class="fw-bold mb-0">Tren Pengaduan 6 Bulan Terakhir</h6>
+              <small id="pub-chart-sub" class="text-muted">Perbandingan jumlah pengaduan masuk dan selesai ditangani</small>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="btn-chart-monthly" class="chart-toggle-btn active" onclick="switchPublicChart('monthly')">Per Bulan</button>
+              <button type="button" id="btn-chart-category" class="chart-toggle-btn" onclick="switchPublicChart('category')">Per Kategori</button>
+              <button type="button" class="btn btn-light btn-sm rounded-circle border" title="Muat ulang data" onclick="loadPublicStats()">
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
+          </div>
+          <div style="position: relative; height: 320px;">
+            <canvas id="public-bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDER JENIS PENGADUAN TRANTIB -->
+      <div id="sec-jenis-pengaduan" class="container pb-5" style="scroll-margin-top: 95px;">
+        <div class="text-center mb-4">
+          <div class="sec-eyebrow mb-1">JENIS &amp; BIDANG PENGADUAN</div>
+          <h2 class="sec-heading mb-2">
+            Kami Menerima Berbagai Laporan<br>
+            <span class="text-accent-teal">Ketenteraman &amp; Ketertiban Umum</span>
+          </h2>
+          <p class="text-muted small mx-auto" style="max-width:580px;">
+            Geser atau klik kategori laporan di bawah ini untuk langsung mengisi formulir pengaduan sesuai permasalahan yang Anda temui.
+          </p>
+        </div>
+
+        <div class="cat-slider-wrap">
+          <div id="cat-slider-track" class="cat-slider-track">
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Sampah')">
+                <div class="cat-icon-box ci-amber"><i class="bi bi-trash3-fill"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Sampah</h6>
+                  <p class="small text-muted mb-0">Penumpukan sampah, TPS liar, dan gangguan kebersihan lingkungan.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('PKL yang mengganggu ketertiban')">
+                <div class="cat-icon-box ci-cyan"><i class="bi bi-shop"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">PKL yang Mengganggu Ketertiban</h6>
+                  <p class="small text-muted mb-0">Pedagang kaki lima di area terlarang atau menghambat akses jalan.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Bangunan Liar')">
+                <div class="cat-icon-box ci-purple"><i class="bi bi-houses-fill"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Bangunan Liar</h6>
+                  <p class="small text-muted mb-0">Pendirian bangunan tanpa izin di lahan fasilitas umum atau sepadan jalan.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Reklame Liar')">
+                <div class="cat-icon-box ci-pink"><i class="bi bi-signpost-split-fill"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Reklame Liar</h6>
+                  <p class="small text-muted mb-0">Pemasangan spanduk, baliho, atau papan reklame ilegal dan membahayakan.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Parkir Sembarangan')">
+                <div class="cat-icon-box ci-sky"><i class="bi bi-p-square-fill"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Parkir Sembarangan</h6>
+                  <p class="small text-muted mb-0">Kendaraan parkir di bahu jalan, trotoar, atau area larangan parkir.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Pedagang Menggunakan Trotoar')">
+                <div class="cat-icon-box ci-green"><i class="bi bi-person-walking"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Pedagang Menggunakan Trotoar</h6>
+                  <p class="small text-muted mb-0">Penggunaan badan trotoar untuk berjualan yang mengganggu pejalan kaki.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Aktivitas yang Mengganggu Ketertiban Umum')">
+                <div class="cat-icon-box ci-pink"><i class="bi bi-megaphone-fill"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Aktivitas yang Mengganggu Ketertiban Umum</h6>
+                  <p class="small text-muted mb-0">Kebisingan, keributan, atau aktivitas yang meresahkan ketenteraman warga.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Gangguan Fasilitas Umum')">
+                <div class="cat-icon-box ci-purple"><i class="bi bi-cone-striped"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Gangguan Fasilitas Umum</h6>
+                  <p class="small text-muted mb-0">Kerusakan, penyalahgunaan, atau penghalangan fungsi fasilitas publik.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Gangguan Keamanan Lingkungan')">
+                <div class="cat-icon-box ci-amber"><i class="bi bi-shield-exclamation"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Gangguan Keamanan Lingkungan</h6>
+                  <p class="small text-muted mb-0">Potensi gangguan keamanan dan ketenteraman di lingkungan masyarakat.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Pelanggaran Perda Ketertiban Umum')">
+                <div class="cat-icon-box ci-cyan"><i class="bi bi-file-earmark-ruled-fill"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Pelanggaran Perda Ketertiban Umum</h6>
+                  <p class="small text-muted mb-0">Dugaan pelanggaran Peraturan Daerah terkait ketertiban dan ketenteraman.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+
+            <div class="cat-slide-item">
+              <div class="cat-feature-card" onclick="openFormWithCategory('Pengaduan Trantib Lainnya')">
+                <div class="cat-icon-box ci-sky"><i class="bi bi-lightbulb-fill"></i></div>
+                <div class="pe-3">
+                  <h6 class="fw-bold mb-1">Pengaduan Trantib Lainnya</h6>
+                  <p class="small text-muted mb-0">Laporan ketenteraman dan ketertiban lainnya di luar kategori utama.</p>
+                </div>
+                <span class="cat-arrow"><i class="bi bi-chevron-right"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cat-slider-controls">
+            <button type="button" class="cat-nav-btn" aria-label="Slide sebelumnya" onclick="slideCategories(-1)">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <div id="cat-slider-dots" class="cat-slider-dots"></div>
+            <button type="button" class="cat-nav-btn" aria-label="Slide berikutnya" onclick="slideCategories(1)">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMULIR BUAT PENGADUAN -->
+      <div class="container pb-5">
+        <section id="sec-form" style="scroll-margin-top: 95px;">
+          <div class="text-center mb-4">
+            <div class="sec-eyebrow mb-1">FORMULIR LAYANAN ONLINE</div>
+            <h2 class="sec-heading mb-2">
+              Buat Pengaduan <span class="text-accent-teal">Masyarakat</span>
+            </h2>
+            <p class="text-muted small mx-auto" style="max-width:560px;">
+              Lengkapi data di bawah ini, tandai titik lokasi kejadian pada peta Google Maps, dan unggah 3 hingga 5 foto kejadian.
+            </p>
+          </div>
+
+          <div class="mint-form-card">
+            <!-- Ilustrasi Panorama Kota Batam -->
+            <div class="mint-city-header" style="margin-bottom: 1.4rem;">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   class="batam-pano"
+                   viewBox="8 90 684 246"
+                   style="width: 80%; max-width: 80%; height: auto; display: block; margin: 0 auto;"
+                   fill="none">
+                <title>Panorama Kota Batam - Lubukbaja Connected</title>
+                <defs>
+                  <style>
+                    .batam-pano .line { stroke: #0AA5A9; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+                    .batam-pano .thin { stroke: #0AA5A9; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+                    .batam-pano .solid { fill: #0AA5A9; stroke: none; }
+                    .batam-pano .heading { fill: #0AA5A9; font-family: Arial, sans-serif; font-weight: bold; text-anchor: middle; }
+                  </style>
+                </defs>
+                <!-- SUN -->
+                <g class="thin" transform="translate(350 120)">
+                  <circle r="13"/><circle r="9"/>
+                  <path d="M0 -25 V-20 M0 20 V25 M-25 0 H-20 M20 0 H25 M-18 -18 L-14 -14 M18 -18 L14 -14 M-18 18 L-14 14 M18 18 L14 14"/>
+                </g>
+                <!-- LEFT HARBOR TERMINAL -->
+                <g class="line">
+                  <path d="M10 330 H690"/>
+                  <path d="M28 291 Q72 266 116 290 Q143 305 190 305 L190 315 Q142 316 112 302 Q70 282 28 300 Z"/>
+                  <path d="M39 300 V329 M49 296 V329 M103 297 V329 M113 303 V329 M39 307 H113 M49 319 H103"/>
+                  <path d="M55 302 V327 M78 302 V327 M55 314 H103"/>
+                  <path d="M16 307 L22 307 L28 300 L70 300 L78 307 L119 307 L125 316 Q120 324 108 325 H31 Q22 324 16 307 Z"/>
+                  <path d="M34 299 L40 291 H91 L97 300 M49 291 V284 H82 V291 M57 284 V279 H75 V284"/>
+                  <path d="M40 307 H45 M53 307 H58 M66 307 H71 M79 307 H84 M92 307 H97"/>
+                  <path d="M15 328 Q25 323 35 328 T55 328 T75 328 T95 328 T115 328 T135 328"/>
+                </g>
+                <!-- CITY BUILDINGS -->
+                <g class="line">
+                  <path d="M143 330 V244 L192 244 V330"/>
+                  <path d="M153 256 H181 M153 266 H181 M153 276 H181 M153 286 H181" class="thin"/>
+                  <path d="M199 330 V197 L252 173 V330 Z"/>
+                  <path d="M199 197 L252 173 M209 201 H242 M209 210 H242"/>
+                  <g class="thin">
+                    <rect x="208" y="220" width="6" height="6"/><rect x="224" y="220" width="6" height="6"/><rect x="240" y="220" width="6" height="6"/>
+                    <rect x="208" y="235" width="6" height="6"/><rect x="224" y="235" width="6" height="6"/><rect x="240" y="235" width="6" height="6"/>
+                    <rect x="208" y="250" width="6" height="6"/><rect x="224" y="250" width="6" height="6"/><rect x="240" y="250" width="6" height="6"/>
+                    <rect x="208" y="265" width="6" height="6"/><rect x="224" y="265" width="6" height="6"/><rect x="240" y="265" width="6" height="6"/>
+                    <rect x="208" y="280" width="6" height="6"/><rect x="224" y="280" width="6" height="6"/><rect x="240" y="280" width="6" height="6"/>
+                    <rect x="208" y="295" width="6" height="6"/><rect x="224" y="295" width="6" height="6"/><rect x="240" y="295" width="6" height="6"/>
+                  </g>
+                  <rect x="216" y="309" width="28" height="21"/>
+                  <path d="M261 330 V192 L285 199 V330"/>
+                  <path d="M270 207 V319 M278 207 V319" class="thin"/>
+                  <path d="M285 330 V222 L305 226 V330"/>
+                  <path d="M291 235 H299 M291 245 H299 M291 255 H299 M291 265 H299 M291 275 H299" class="thin"/>
+                </g>
+                <!-- WELCOME TO BATAM LANDMARK -->
+                <g class="line">
+                  <path d="M292 279 Q310 279 327 266 Q350 246 373 266 Q390 279 408 279 L415 286 Q391 287 370 273 Q350 257 330 273 Q309 287 292 286 Z"/>
+                  <path d="M303 286 V330 M397 286 V330 M313 293 V330 M387 293 V330"/>
+                  <path d="M322 291 V330 M378 291 V330"/>
+                  <text x="350" y="287" class="heading" font-size="7">WELCOME TO</text>
+                  <text x="350" y="301" class="heading" font-size="15">BATAM</text>
+                  <path d="M335 330 V308 H365 V330"/><path d="M341 330 V314 H359 V330"/>
+                </g>
+                <!-- BARELANG BRIDGE -->
+                <g class="line">
+                  <path d="M486 330 L486 191 L494 191 L500 330"/>
+                  <path d="M490 191 V180 M494 191 V180"/>
+                  <path d="M421 287 H580 M421 293 H580"/>
+                  <path d="M490 195 L430 287 M490 205 L442 287 M490 216 L454 287 M490 229 L466 287 M490 242 L478 287"/>
+                  <path d="M494 195 L568 287 M494 205 L556 287 M494 216 L544 287 M494 229 L532 287 M494 242 L520 287"/>
+                  <path d="M455 293 L450 330 M466 293 L465 330 M535 293 L532 330 M548 293 L552 330"/>
+                  <path d="M438 319 Q445 315 452 319 T466 319 T480 319 T494 319 T508 319 T522 319 T536 319"/>
+                  <path d="M450 325 Q457 321 464 325 T478 325 T492 325 T506 325 T520 325"/>
+                </g>
+                <!-- BATAM HILL -->
+                <g class="line">
+                  <path d="M548 330 Q565 305 581 310 Q597 315 609 300 Q625 281 645 293 Q661 303 680 319 L680 330"/>
+                  <path d="M545 330 Q559 300 577 300 Q592 301 602 317 Q617 324 627 330"/>
+                  <text x="620" y="292" class="heading" font-size="15">BATAM</text>
+                  <path d="M625 330 Q632 314 641 321 Q648 309 656 322 Q665 316 672 330"/>
+                </g>
+                <!-- OBSERVATION TOWER -->
+                <g class="line">
+                  <path d="M654 330 L657 228 H670 L674 330"/>
+                  <path d="M646 219 H681 L676 233 H652 Z"/>
+                  <path d="M650 219 L655 211 H673 L679 219"/>
+                  <path d="M664 211 V199 M664 199 V193"/>
+                  <path d="M658 224 H670 M663 243 V251 M663 262 V270 M663 280 V288" class="thin"/>
+                </g>
+                <!-- BASELINE -->
+                <path class="line" d="M10 330 H690"/>
+              </svg>
+            </div>
+
+            <!-- Hasil Tiket Setelah Berhasil Kirim -->
+            <div id="ticket-success-box" class="alert alert-success border-0 shadow-sm p-4 d-none mb-4">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill fs-2 text-success"></i>
+                <div class="flex-grow-1">
+                  <h5 class="fw-bold mb-1">Pengaduan Berhasil Dikirim!</h5>
+                  <p class="mb-2 small">Simpan nomor tiket di bawah ini untuk memantau perkembangan penanganan laporan Anda.</p>
+                  <div class="bg-white border rounded p-3 d-inline-flex align-items-center gap-3 mb-3">
+                    <div>
+                      <div class="small text-muted">Nomor Tiket Anda</div>
+                      <div id="res-ticket-number" class="fs-4 fw-bold" style="color:var(--teal-primary);">PGD-2026-0001</div>
+                    </div>
+                    <button type="button" class="btn btn-outline-teal-pill btn-sm py-1 px-3" onclick="copyTicketNumber()">
+                      <i class="bi bi-clipboard"></i> Salin
+                    </button>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-teal-pill btn-sm" onclick="goCheckMyTicket()">
+                      <i class="bi bi-search me-1"></i> Cek Status Sekarang
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="resetComplaintForm()">
+                      Buat Pengaduan Lain
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FORMULIR PENGADUAN -->
+            <form id="form-pengaduan" onsubmit="handleComplaintSubmit(event)" novalidate>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mint-field-group mb-0">
+                    <label class="mint-label" for="inp-nama">
+                      <span>NAMA LENGKAP *</span>
+                      <span class="mint-label-hint">Boleh menggunakan spasi</span>
+                    </label>
+                    <input type="text" id="inp-nama" class="mint-input" required maxlength="100" placeholder="Contoh: Budi Santoso" oninput="validateFullNameInput(this)">
+                    <div id="err-nama" class="small text-danger mt-1 d-none">Nama lengkap minimal 2 huruf (hanya huruf dan spasi).</div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="mint-field-group mb-0">
+                    <label class="mint-label" for="inp-wa">
+                      <span>NO. WA PELAPOR *</span>
+                      <span class="mint-label-hint">8–12 angka</span>
+                    </label>
+                    <input type="tel" id="inp-wa" class="mint-input" inputmode="numeric" required maxlength="12" placeholder="Contoh: 08123456789" oninput="validateWaDigitsInput(this)">
+                    <div id="err-wa" class="small text-danger mt-1 d-none">Nomor WA wajib 8 sampai 12 digit angka.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-4 mt-1">
+                <div class="col-md-6">
+                  <div class="mint-field-group mb-0">
+                    <label class="mint-label" for="inp-kategori"><span>PILIH KATEGORI *</span></label>
+                    <select id="inp-kategori" class="mint-select" required>
+                      <option value="">-- Pilih Kategori Pengaduan --</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="mint-field-group mb-0">
+                    <label class="mint-label" for="inp-tgl-pengaduan"><span>TANGGAL PENGADUAN *</span></label>
+                    <input type="date" id="inp-tgl-pengaduan" class="mint-input" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mint-field-group mt-4">
+                <label class="mint-label">
+                  <span>LOKASI KEJADIAN (TAG GOOGLE MAPS) *</span>
+                  <span id="map-coord-badge" class="mint-label-hint fw-semibold" style="color:var(--teal-primary);"></span>
+                </label>
+
+                <div class="mint-map-toolbar">
+                  <button type="button" class="btn btn-mint-outline" onclick="detectMyLocationGPS()">
+                    <i class="bi bi-crosshair me-1"></i> Gunakan Lokasi Saya (GPS)
+                  </button>
+                  <div class="input-group input-group-sm flex-grow-1" style="max-width: 420px;">
+                    <input type="text" id="inp-map-search" class="form-control rounded-start-pill" placeholder="Cari jalan / kelurahan / tempat...">
+                    <button type="button" class="btn btn-outline-secondary rounded-end-pill px-3" onclick="searchLocationOnMap()">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="complaint-map" class="mint-map-box mb-2"></div>
+
+                <input type="hidden" id="inp-lokasi-map-url" required>
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                  <small id="map-status-text" class="text-muted">
+                    <i class="bi bi-geo-alt-fill me-1" style="color:var(--teal-primary);"></i>Klik atau geser pin di peta untuk menandai titik Google Maps.
+                  </small>
+                  <a id="map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-decoration-none d-none" style="color:var(--teal-primary);">
+  <i class="bi bi-box-arrow-up-right me-1"></i>Lihat di Google Maps
+</a>
+                </div>
+
+                <input type="text" id="inp-lokasi-catatan" class="mint-input" placeholder="Patokan / detail alamat lokasi (opsional, misal: depan pasar / RT 02)">
+              </div>
+
+              <div class="mint-field-group">
+                <label class="mint-label" for="inp-isi"><span>ISI KRONOLOGI / PENGADUAN *</span></label>
+                <textarea id="inp-isi" class="mint-textarea" rows="4" required placeholder="Tuliskan kronologi kejadian atau permasalahan secara jelas..."></textarea>
+              </div>
+
+              <div class="mint-field-group">
+                <label class="mint-label">
+                  <span>UPLOAD FOTO LOKASI / KEJADIAN *</span>
+                  <span id="photo-count-badge" class="badge rounded-pill bg-warning text-dark">0 / 5 Foto (Min. 3)</span>
+                </label>
+
+                <div class="mint-upload-zone" onclick="document.getElementById('inp-lampiran').click()">
+                  <i class="bi bi-cloud-arrow-up fs-2" style="color:var(--teal-primary);"></i>
+                  <div class="fw-semibold small mt-1">Klik untuk memilih atau menambah foto (minimal 3, maksimal 5 foto)</div>
+                  <div class="text-muted" style="font-size:0.75rem;">Format JPG / PNG / WEBP &bull; Foto dikompresi otomatis agar ukuran ringan</div>
+                  <input type="file" id="inp-lampiran" class="d-none" accept="image/jpeg,image/png,image/webp" multiple onchange="handleMultiPhotoSelect(this)">
+                </div>
+
+                <div id="lampiran-info" class="small text-muted mt-2"></div>
+                <div id="photo-preview-grid" class="photo-thumb-grid"></div>
+              </div>
+
+              <div class="mint-field-group">
+                <div class="mint-consent-box">
+                  <input class="form-check-input" type="checkbox" id="inp-persetujuan" required>
+                  <label class="small text-dark mb-0" for="inp-persetujuan" style="cursor:pointer; line-height:1.55;">
+                    Saya menyatakan data yang disampaikan adalah benar dan menyetujui penggunaan data pribadi ini oleh instansi terkait guna verifikasi serta tindak lanjut pengaduan. <span class="text-danger fw-bold">*</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-2 pt-2">
+                <button type="submit" id="btn-submit-pengaduan" class="btn btn-mint-submit">
+                  <i class="bi bi-send-fill"></i>
+                  <span>Kirim Pengaduan</span>
+                </button>
+                <button type="button" class="btn btn-mint-reset" onclick="resetComplaintForm()">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- CEK STATUS PENGADUAN -->
+      <div class="container pb-5">
+        <section id="sec-cek-status" style="scroll-margin-top: 95px;">
+          <div class="text-center mb-4">
+            <div class="sec-eyebrow mb-1">PELACAKAN TIKET ONLINE</div>
+            <h2 class="sec-heading mb-2">
+              Cek Status <span class="text-accent-teal">Pengaduan</span>
+            </h2>
+            <p class="text-muted small mx-auto" style="max-width:580px;">
+              Masukkan nomor tiket pengaduan Anda (contoh: <code>PGD-2026-0001</code>) untuk memantau progres verifikasi dan riwayat tindak lanjut petugas.
+            </p>
+          </div>
+
+          <div class="card-modern p-4 p-md-5">
+            <form class="cek-search-form mb-4" onsubmit="handleCheckStatus(event)">
+              <div class="cek-input-wrap">
+                <span class="cek-input-icon"><i class="bi bi-person-vcard-fill"></i></span>
+                <input type="text" id="cek-ticket-input" class="cek-input-field text-uppercase" placeholder="Masukkan Nomor Tiket Pengaduan (contoh: PGD-2026-0001)..." autocomplete="off" oninput="toggleCekClearBtn()" required>
+                <button type="button" id="btn-cek-clear" class="cek-clear-btn d-none" title="Hapus pencarian" onclick="clearCekStatusInput()">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+              <button type="submit" id="btn-cek-status" class="cek-search-btn">
+                <i class="bi bi-search"></i>
+                <span>Cari Status Pengaduan</span>
+              </button>
+            </form>
+
+            <div id="cek-status-result" class="d-none">
+              <div class="border rounded-4 p-4 mb-4" style="background-color:#f4fbfc;">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                  <div>
+                    <span class="small text-muted d-block">Nomor Tiket</span>
+                    <h4 id="st-tiket" class="fw-bold mb-0" style="color:var(--teal-primary);"></h4>
+                  </div>
+                  <div id="st-badge"></div>
+                </div>
+                <div class="row g-3 small">
+                  <div class="col-md-4">
+                    <div class="text-muted">Nama Pelapor (Disamarkan)</div>
+                    <div id="st-nama" class="fw-semibold"></div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="text-muted">Tanggal Pengaduan</div>
+                    <div id="st-tanggal" class="fw-semibold"></div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="text-muted">Kategori</div>
+                    <div id="st-kategori" class="fw-semibold"></div>
+                  </div>
+                  <div class="col-12">
+                    <div class="text-muted">Judul Pengaduan</div>
+                    <div id="st-judul" class="fw-semibold fs-6"></div>
+                  </div>
+                  <div class="col-12">
+                    <div class="text-muted">Catatan Tindak Lanjut Terakhir</div>
+                    <div id="st-catatan" class="p-3 bg-white border rounded mt-1"></div>
+                  </div>
+                </div>
+              </div>
+
+              <h5 class="fw-bold mb-3"><i class="bi bi-clock-history me-2" style="color:var(--teal-primary);"></i>Riwayat Perubahan Status</h5>
+              <div id="st-timeline" class="timeline"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- INFORMASI & KONTAK -->
+      <div class="container pb-5">
+        <section id="sec-kontak" style="scroll-margin-top: 95px;">
+          <div class="text-center mb-4">
+            <div class="sec-eyebrow mb-1">PUSAT BANTUAN</div>
+            <h2 class="sec-heading mb-2">
+              Informasi &amp; <span class="text-accent-teal">Kontak Layanan</span>
+            </h2>
+            <p class="text-muted small mx-auto" style="max-width:580px;">
+              Hubungi layanan resmi kami atau baca ketentuan pelaporan sebelum menyampaikan pengaduan Anda.
+            </p>
+          </div>
+
+          <div class="card-modern p-4 p-md-5">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 border h-100" style="background-color:#f4fbfc;">
+                  <h6 class="fw-bold mb-3">Alamat &amp; Kontak Resmi</h6>
+                  <p class="small mb-2"><i class="bi bi-building me-2" style="color:var(--teal-primary);"></i><strong class="app-agency-name">Instansi Pelayanan</strong></p>
+                  <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2" style="color:var(--teal-primary);"></i><span id="info-alamat">-</span></p>
+                  <p class="small mb-2"><i class="bi bi-whatsapp me-2" style="color:var(--teal-primary);"></i><span id="info-wa">-</span></p>
+                  <p class="small mb-2"><i class="bi bi-clock-fill me-2" style="color:var(--teal-primary);"></i>Jam Verifikasi: Senin – Jumat, 08.00 – 16.00 WIB</p>
+                  <p class="small mb-0"><i class="bi bi-shield-check me-2" style="color:var(--teal-primary);"></i>Identitas pelapor dilindungi dan disamarkan pada halaman publik.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 border bg-white h-100">
+                  <h6 class="fw-bold mb-3">Panduan &amp; Ketentuan Pengaduan</h6>
+                  <ul class="small text-muted mb-3 ps-3">
+                    <li class="mb-2">Isi nama lengkap pelapor, nomor WA aktif (8–12 angka), serta tandai titik lokasi kejadian di Google Maps.</li>
+                    <li class="mb-2">Unggah minimal 3 foto dan maksimal 5 foto kondisi lokasi; ukuran foto otomatis dikompresi oleh sistem.</li>
+                    <li class="mb-2">Catat <strong>Nomor Tiket</strong> yang muncul setelah pengiriman untuk melacak perkembangan laporan.</li>
+                  </ul>
+                  <button class="btn btn-teal-pill btn-sm" onclick="showPublicPage('sec-form')">
+                    Mulai Buat Pengaduan <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER MINIMALIS & CLEAN -->
+    <footer class="landing-footer mt-auto">
+      <div class="container">
+        <div class="footer-clean-top">
+          <div>
+            <div class="footer-brand-name app-agency-name">Sistem Informasi Pengaduan Masyarakat</div>
+            <div class="footer-info-line">
+              <span><i class="bi bi-geo-alt"></i><span id="footer-alamat">Jl. Pelayanan Publik No. 1</span></span>
+              <span><i class="bi bi-clock"></i>Senin – Jumat, 08.00 – 16.00 WIB</span>
+            </div>
+          </div>
+          <nav class="footer-nav" aria-label="Navigasi Footer">
+            <a onclick="showPublicPage('sec-beranda')">Beranda</a>
+            <a onclick="showPublicPage('sec-pelaporan')">Pelaporan</a>
+            <a onclick="showPublicPage('sec-jenis-pengaduan')">Jenis Pengaduan</a>
+            <a onclick="showPublicPage('sec-form')">Buat Pengaduan</a>
+            <a onclick="showPublicPage('sec-cek-status')">Cek Status</a>
+            <a onclick="showPublicPage('sec-kontak')">Informasi &amp; Kontak</a>
+          </nav>
+        </div>
+        <div class="footer-clean-bottom">
+          <div>
+            &copy; <span id="footer-year"></span>
+            <span class="fw-semibold text-white app-agency-name">Sistem Informasi Pengaduan Masyarakat</span>.
+            Seluruh hak cipta dilindungi.
+          </div>
+          <div>Portal Layanan Pengaduan Masyarakat</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+ <!-- =========================================================
+       2. HALAMAN LOGIN PETUGAS (OPERATOR & ADMIN)
+       ========================================================= -->
+  <div id="login-wrapper" class="d-none">
+    <div class="min-vh-100 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #f0f9fa 0%, #e4f3f5 100%);">
+      <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 w-100" style="max-width: 420px;">
+        <div class="text-center mb-4">
+          <span class="dash-brand-badge mx-auto mb-3" style="width:52px;height:52px;font-size:1.45rem;border-radius:14px;">
+            <i class="bi bi-shield-lock-fill"></i>
+          </span>
+          <h5 class="fw-bold mb-1">Login Petugas</h5>
+          <p class="small text-muted mb-0 app-agency-name">Sistem Informasi Pengaduan Masyarakat</p>
+        </div>
+
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="login-username">Username</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+              <input type="text" id="login-username" class="form-control" placeholder="Masukkan username" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-semibold" for="login-password">Password</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+              <input type="password" id="login-password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
+              <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('login-password')" aria-label="Tampilkan password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="btn btn-gov w-100 py-2 fw-semibold mb-3">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Masuk
+          </button>
+
+          <div class="text-center">
+            <a href="javascript:void(0)" class="small text-decoration-none text-muted" onclick="showPublicPage('sec-beranda')">
+              <i class="bi bi-arrow-left me-1"></i>Kembali ke Portal Publik
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- =========================================================
+       3. DASHBOARD OPERATOR
+       ========================================================= -->
+  <div id="operator-wrapper" class="d-none">
+    <div id="op-backdrop" class="sidebar-backdrop" onclick="toggleSidebar('op-sidebar', 'op-backdrop')"></div>
+    <div class="dash-layout">
+      <aside id="op-sidebar" class="dash-sidebar">
+        <div class="brand-box">
+          <span class="dash-brand-badge"><i class="bi bi-headset"></i></span>
+          <div class="min-w-0">
+            <div class="fw-bold text-dark small lh-sm text-truncate">Panel Operator</div>
+            <small class="text-muted d-block text-truncate app-agency-name" style="font-size:0.72rem;">Pengaduan Masyarakat</small>
+          </div>
+        </div>
+
+        <div class="sidebar-filter-wrap">
+          <input type="text" class="sidebar-filter-input" placeholder="Filter menu..." oninput="filterSidebarMenu('op-sidebar', this.value)">
+        </div>
+
+        <nav class="pb-3 flex-grow-1 overflow-auto">
+          <div class="side-group-label">Utama</div>
+          <a class="side-link active" onclick="switchOpTab('op-tab-stats', this)">
+            <span class="side-left"><i class="bi bi-grid-1x2"></i> Dashboard</span>
+          </a>
+          <a class="side-link" onclick="switchOpTab('op-tab-data', this)">
+            <span class="side-left"><i class="bi bi-inboxes"></i> Data Pengaduan</span>
+            <span id="op-side-pending" class="badge rounded-pill bg-danger d-none">0</span>
+          </a>
+          <div class="side-group-label">Monitoring</div>
+          <a class="side-link" onclick="switchOpTab('op-tab-report', this)">
+            <span class="side-left"><i class="bi bi-file-earmark-bar-graph"></i> Laporan</span>
+          </a>
+          <a class="side-link" onclick="switchOpTab('op-tab-activity', this)">
+            <span class="side-left"><i class="bi bi-activity"></i> Log Aktivitas</span>
+          </a>
+        </nav>
+
+        <div class="p-3 border-top">
+          <button class="btn btn-light border btn-sm w-100 fw-semibold" onclick="showPublicPage('sec-beranda')">
+            <i class="bi bi-globe me-1"></i> Lihat Portal Publik
+          </button>
+        </div>
+      </aside>
+
+      <div class="dash-main">
+        <header class="dash-topbar no-print">
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" class="topbar-icon-btn" onclick="toggleSidebar('op-sidebar', 'op-backdrop')" aria-label="Toggle Sidebar">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+            <div class="topbar-search d-none d-sm-flex">
+              <i class="bi bi-search text-muted me-2 small"></i>
+              <input type="text" placeholder="Cari tiket / pelapor..." onkeydown="if(event.key==='Enter'){openDashboardQuickSearch('op', this.value);}">
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <div class="dropdown">
+              <button id="op-notif-btn" class="topbar-icon-btn" data-bs-toggle="dropdown" title="Pengaduan Baru Masuk">
+                <i class="bi bi-bell fs-5"></i>
+                <span id="op-notif-badge" class="notif-badge-dot d-none">0</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="width:340px;max-height:400px;overflow-y:auto;">
+                <div class="p-2 px-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                  <strong class="small">Pengaduan Masuk</strong>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="markAllNotifRead('op')">Tandai dibaca</button>
+                </div>
+                <div id="op-notif-list" class="list-group list-group-flush small"></div>
+              </div>
+            </div>
+
+            <button class="topbar-icon-btn d-none d-md-inline-flex" title="Muat ulang" onclick="loadOperatorStats()"><i class="bi bi-arrow-clockwise"></i></button>
+            <button class="topbar-icon-btn d-none d-md-inline-flex" title="Layar penuh" onclick="toggleDashboardFullscreen()"><i class="bi bi-fullscreen"></i></button>
+
+            <div class="dropdown ms-1">
+              <button class="btn btn-light bg-transparent border-0 d-flex align-items-center gap-2 py-1 px-2" data-bs-toggle="dropdown">
+                <span id="op-avatar-initial" class="user-avatar-circle">O</span>
+                <span id="op-user-name" class="fw-semibold small text-dark d-none d-sm-inline">Operator</span>
+                <i class="bi bi-chevron-down text-muted" style="font-size:0.7rem;"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border small">
+                <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchOpTab('op-tab-activity')"><i class="bi bi-activity me-2"></i>Log Aktivitas</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="handleLogout()"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <main class="dash-content">
+          <!-- Tab Statistik & Traffic -->
+          <div id="op-tab-stats" class="op-tab">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+              <div>
+                <div class="small text-muted">Home &nbsp;/&nbsp; <span class="text-dark">Dashboard Operator</span></div>
+                <h4 class="fw-bold mb-0">Dashboard</h4>
+              </div>
+              <button class="btn btn-gov btn-sm px-3" onclick="exportDashboardQuick('op')"><i class="bi bi-download me-1"></i>Export Laporan</button>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div><div class="kpi-label">Total Pengaduan</div><div id="op-st-total" class="kpi-value">0</div></div>
+                    <div class="kpi-ico-box" style="background:#e0f2fe;color:#0284c7;"><i class="bi bi-folder2-open"></i></div>
+                  </div>
+                  <div class="kpi-sub"><span id="op-st-baru" class="kpi-trend-up">+0</span> masuk hari ini</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div><div class="kpi-label">Menunggu Verifikasi</div><div id="op-st-menunggu" class="kpi-value">0</div></div>
+                    <div class="kpi-ico-box" style="background:#fef3c7;color:#d97706;"><i class="bi bi-hourglass-split"></i></div>
+                  </div>
+                  <div class="kpi-sub">Diproses: <strong id="op-st-diproses">0</strong></div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div><div class="kpi-label">Selesai Ditangani</div><div id="op-st-selesai" class="kpi-value">0</div></div>
+                    <div class="kpi-ico-box" style="background:#dcfce7;color:#16a34a;"><i class="bi bi-check2-circle"></i></div>
+                  </div>
+                  <div class="kpi-sub">Ditolak: <strong id="op-st-ditolak">0</strong></div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div><div class="kpi-label">Traffic Web</div><div id="op-st-traffic" class="kpi-value">0</div></div>
+                    <div class="kpi-ico-box" style="background:#e6f7f9;color:#0d8f9f;"><i class="bi bi-graph-up-arrow"></i></div>
+                  </div>
+                  <div class="kpi-sub"><span id="op-st-traffic-today" class="kpi-trend-up">+0 hari ini</span> kunjungan</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-xl-8">
+                <div class="dash-panel">
+                  <h6 class="fw-bold mb-1">Traffic Kunjungan Web (14 Hari Terakhir)</h6>
+                  <small class="text-muted d-block mb-3">Aktivitas kunjungan masyarakat pada portal pengaduan</small>
+                  <div style="position:relative;height:245px;"><canvas id="op-traffic-chart"></canvas></div>
+                </div>
+              </div>
+              <div class="col-xl-4">
+                <div class="dash-panel">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0">Aktivitas Terbaru</h6>
+                    <a href="javascript:void(0)" class="small text-decoration-none fw-semibold" style="color:var(--teal-primary);" onclick="switchOpTab('op-tab-activity')">Semua log</a>
+                  </div>
+                  <div id="op-recent-activity"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-panel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">Pengaduan Baru Menunggu Verifikasi</h6>
+                <button class="btn btn-sm btn-outline-secondary" onclick="loadOperatorData()"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle small mb-0">
+                  <thead class="table-light">
+                    <tr><th>Tiket</th><th>Tanggal</th><th>Pelapor</th><th>Kategori</th><th>Judul</th><th>Aksi</th></tr>
+                  </thead>
+                  <tbody id="op-pending-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Data Pengaduan -->
+          <div id="op-tab-data" class="op-tab d-none">
+            <div class="dash-panel">
+              <h5 class="fw-bold mb-3">Data Pengaduan</h5>
+              <div class="row g-2 mb-3">
+                <div class="col-md-3"><input type="text" id="op-flt-search" class="form-control form-control-sm" placeholder="Cari tiket / pelapor / judul..."></div>
+                <div class="col-md-2"><select id="op-flt-kategori" class="form-select form-select-sm"><option value="">Semua Kategori</option></select></div>
+                <div class="col-md-2"><select id="op-flt-status" class="form-select form-select-sm"><option value="">Semua Status</option></select></div>
+                <div class="col-md-2"><input type="date" id="op-flt-start" class="form-control form-control-sm"></div>
+                <div class="col-md-2"><input type="date" id="op-flt-end" class="form-control form-control-sm"></div>
+                <div class="col-md-1 d-grid"><button class="btn btn-gov btn-sm" onclick="loadComplaintTable('op')"><i class="bi bi-funnel"></i></button></div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle small">
+                  <thead class="table-light">
+                    <tr><th>No. Tiket</th><th>Tanggal</th><th>Pelapor</th><th>Kategori</th><th>Judul</th><th>Status</th><th>Lampiran</th><th>Aksi</th></tr>
+                  </thead>
+                  <tbody id="op-table-tbody"></tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <small id="op-page-info" class="text-muted"></small>
+                <div id="op-pagination" class="btn-group btn-group-sm"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Laporan Operator -->
+          <div id="op-tab-report" class="op-tab d-none">
+            <div class="dash-panel">
+              <h5 class="fw-bold mb-3">Rekap &amp; Laporan Pengaduan</h5>
+              <div class="row g-2 mb-3 no-print">
+                <div class="col-md-2">
+                  <select id="op-rep-periode" class="form-select form-select-sm" onchange="toggleCustomDate('op-rep')">
+                    <option value="harian">Harian</option>
+                    <option value="bulanan" selected>Bulanan</option>
+                    <option value="custom">Rentang Tanggal</option>
+                  </select>
+                </div>
+                <div class="col-md-2 d-none" id="op-rep-start-wrap"><input type="date" id="op-rep-start" class="form-control form-control-sm"></div>
+                <div class="col-md-2 d-none" id="op-rep-end-wrap"><input type="date" id="op-rep-end" class="form-control form-control-sm"></div>
+                <div class="col-md-2"><select id="op-rep-kategori" class="form-select form-select-sm"><option value="">Semua Kategori</option></select></div>
+                <div class="col-md-2"><select id="op-rep-status" class="form-select form-select-sm"><option value="">Semua Status</option></select></div>
+                <div class="col-md-4 d-flex gap-1 flex-wrap">
+                  <button class="btn btn-gov btn-sm" onclick="generateReport('op')"><i class="bi bi-search me-1"></i>Tampilkan</button>
+                  <button class="btn btn-success btn-sm" onclick="exportReportExcel('op')"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+                  <button class="btn btn-danger btn-sm" onclick="exportReportPDF('op')"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>
+                </div>
+              </div>
+              <div id="op-rep-summary" class="row g-2 mb-3"></div>
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm small">
+                  <thead class="table-light">
+                    <tr><th>No</th><th>Tiket</th><th>Tanggal</th><th>Pelapor</th><th>Kategori</th><th>Judul</th><th>Status</th><th>Operator</th></tr>
+                  </thead>
+                  <tbody id="op-rep-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Log Aktivitas Operator -->
+          <div id="op-tab-activity" class="op-tab d-none">
+            <div class="dash-panel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-activity me-2" style="color:var(--teal-primary);"></i>Log Aktivitas Sistem</h5>
+                <button class="btn btn-sm btn-outline-secondary" onclick="loadActivityLogs('op')"><i class="bi bi-arrow-clockwise me-1"></i>Muat Ulang</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover table-sm small align-middle mb-0">
+                  <thead class="table-light">
+                    <tr><th>Waktu</th><th>Pengguna</th><th>Role</th><th>Aksi</th><th>Target</th><th>Keterangan</th></tr>
+                  </thead>
+                  <tbody id="op-activity-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. DASHBOARD ADMIN
+       ========================================================= -->
+  <div id="admin-wrapper" class="d-none">
+    <div id="adm-backdrop" class="sidebar-backdrop" onclick="toggleSidebar('adm-sidebar', 'adm-backdrop')"></div>
+    <div class="dash-layout">
+      <aside id="adm-sidebar" class="dash-sidebar">
+        <div class="brand-box">
+          <span class="dash-brand-badge"><i class="bi bi-shield-check"></i></span>
+          <div class="min-w-0">
+            <div class="fw-bold text-dark small lh-sm text-truncate">Admin Panel</div>
+            <small class="text-muted d-block text-truncate app-agency-name" style="font-size:0.72rem;">Pengaduan Masyarakat</small>
+          </div>
+        </div>
+
+        <div class="sidebar-filter-wrap">
+          <input type="text" class="sidebar-filter-input" placeholder="Filter menu..." oninput="filterSidebarMenu('adm-sidebar', this.value)">
+        </div>
+
+        <nav class="pb-3 flex-grow-1 overflow-auto">
+          <div class="side-group-label">Utama</div>
+          <a class="side-link active" onclick="switchAdmTab('adm-tab-stats', this)">
+            <span class="side-left"><i class="bi bi-grid-1x2"></i> Dashboard</span>
+          </a>
+          <a class="side-link" onclick="switchAdmTab('adm-tab-complaints', this)">
+            <span class="side-left"><i class="bi bi-inboxes"></i> Data Pengaduan</span>
+            <span id="adm-side-pending" class="badge rounded-pill bg-danger d-none">0</span>
+          </a>
+
+          <div class="side-group-label">Manajemen</div>
+          <a class="side-link" onclick="switchAdmTab('adm-tab-users', this)">
+            <span class="side-left"><i class="bi bi-people"></i> Pengguna</span>
+          </a>
+          <a class="side-link" onclick="switchAdmTab('adm-tab-report', this)">
+            <span class="side-left"><i class="bi bi-file-earmark-bar-graph"></i> Laporan</span>
+          </a>
+          <a class="side-link" onclick="switchAdmTab('adm-tab-activity', this)">
+            <span class="side-left"><i class="bi bi-activity"></i> Log Aktivitas</span>
+          </a>
+
+          <div class="side-group-label">Sistem</div>
+          <a class="side-link" onclick="switchAdmTab('adm-tab-settings', this)">
+            <span class="side-left"><i class="bi bi-sliders"></i> Pengaturan</span>
+          </a>
+          <a class="side-link" onclick="switchAdmTab('adm-tab-logs', this)">
+            <span class="side-left"><i class="bi bi-whatsapp"></i> Log Notifikasi WA</span>
+          </a>
+        </nav>
+
+        <div class="p-3 border-top">
+          <button class="btn btn-light border btn-sm w-100 fw-semibold" onclick="showPublicPage('sec-beranda')">
+            <i class="bi bi-globe me-1"></i> Lihat Portal Publik
+          </button>
+        </div>
+      </aside>
+
+      <div class="dash-main">
+        <header class="dash-topbar no-print">
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" class="topbar-icon-btn" onclick="toggleSidebar('adm-sidebar', 'adm-backdrop')" aria-label="Toggle Sidebar">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+            <a href="javascript:void(0)" class="text-decoration-none text-secondary small fw-semibold d-none d-md-inline" onclick="showPublicPage('sec-beranda')">Portal Publik</a>
+            <div class="topbar-search d-none d-sm-flex">
+              <i class="bi bi-search text-muted me-2 small"></i>
+              <input type="text" id="adm-top-search" placeholder="Cari tiket / pelapor..." onkeydown="if(event.key==='Enter'){openDashboardQuickSearch('adm', this.value);}">
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <div class="dropdown">
+              <button id="adm-notif-btn" class="topbar-icon-btn" data-bs-toggle="dropdown" title="Notifikasi Pengaduan Baru">
+                <i class="bi bi-bell fs-5"></i>
+                <span id="adm-notif-badge" class="notif-badge-dot d-none">0</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="width:340px;max-height:400px;overflow-y:auto;">
+                <div class="p-2 px-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                  <strong class="small">Pengaduan Masuk</strong>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="markAllNotifRead('adm')">Tandai dibaca</button>
+                </div>
+                <div id="adm-notif-list" class="list-group list-group-flush small"></div>
+              </div>
+            </div>
+
+            <button class="topbar-icon-btn d-none d-md-inline-flex" title="Muat ulang data" onclick="loadAdminStats()">
+              <i class="bi bi-arrow-clockwise"></i>
+            </button>
+            <button class="topbar-icon-btn d-none d-md-inline-flex" title="Layar penuh" onclick="toggleDashboardFullscreen()">
+              <i class="bi bi-fullscreen"></i>
+            </button>
+
+            <div class="dropdown ms-1">
+              <button class="btn btn-light bg-transparent border-0 d-flex align-items-center gap-2 py-1 px-2" data-bs-toggle="dropdown">
+                <span id="adm-avatar-initial" class="user-avatar-circle">A</span>
+                <span id="adm-user-name" class="fw-semibold small text-dark d-none d-sm-inline">Administrator</span>
+                <i class="bi bi-chevron-down text-muted" style="font-size:0.7rem;"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border small">
+                <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchAdmTab('adm-tab-activity')"><i class="bi bi-activity me-2"></i>Log Aktivitas</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)" onclick="switchAdmTab('adm-tab-settings')"><i class="bi bi-sliders me-2"></i>Pengaturan</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="handleLogout()"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <main class="dash-content">
+          <!-- TAB 1: OVERVIEW DASHBOARD -->
+          <div id="adm-tab-stats" class="adm-tab">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+              <div>
+                <div class="small text-muted">Home &nbsp;/&nbsp; <span class="text-dark">Dashboard</span></div>
+                <h4 class="fw-bold mb-0">Dashboard</h4>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-white bg-white border btn-sm px-3" onclick="loadAdminStats()">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+                <button class="btn btn-gov btn-sm px-3" onclick="exportDashboardQuick('adm')">
+                  <i class="bi bi-download me-1"></i>Export Laporan
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Kartu KPI -->
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div>
+                      <div class="kpi-label">Total Pengaduan</div>
+                      <div id="adm-st-total" class="kpi-value">0</div>
+                    </div>
+                    <div class="kpi-ico-box" style="background:#e0f2fe;color:#0284c7;"><i class="bi bi-folder2-open"></i></div>
+                  </div>
+                  <div class="kpi-sub"><span id="adm-st-growth" class="kpi-trend-up">↑ 0%</span> vs bulan lalu</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div>
+                      <div class="kpi-label">Belum Selesai</div>
+                      <div id="adm-st-belum" class="kpi-value">0</div>
+                    </div>
+                    <div class="kpi-ico-box" style="background:#fef3c7;color:#d97706;"><i class="bi bi-hourglass-split"></i></div>
+                  </div>
+                  <div class="kpi-sub"><span id="adm-st-menunggu-txt">0 menunggu verifikasi</span></div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div>
+                      <div class="kpi-label">Pengaduan Selesai</div>
+                      <div id="adm-st-selesai" class="kpi-value">0</div>
+                    </div>
+                    <div class="kpi-ico-box" style="background:#dcfce7;color:#16a34a;"><i class="bi bi-check2-circle"></i></div>
+                  </div>
+                  <div class="kpi-sub">Penyelesaian: <strong id="adm-st-rate-txt" class="text-success">0%</strong> &bull; <span id="adm-st-operator">0</span> Operator</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-top">
+                    <div>
+                      <div class="kpi-label">Traffic Web</div>
+                      <div id="adm-st-traffic" class="kpi-value">0</div>
+                    </div>
+                    <div class="kpi-ico-box" style="background:#e6f7f9;color:#0d8f9f;"><i class="bi bi-graph-up-arrow"></i></div>
+                  </div>
+                  <div class="kpi-sub"><span id="adm-st-traffic-today" class="kpi-trend-up">+0 hari ini</span> kunjungan portal</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Baris Tengah -->
+            <div class="row g-3 mb-4">
+              <div class="col-xl-8">
+                <div class="dash-panel">
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                      <h6 id="adm-main-chart-title" class="fw-bold mb-0">Tren Pengaduan per Bulan</h6>
+                      <small id="adm-main-chart-sub" class="text-muted">Perbandingan laporan masuk dan selesai (6 bulan terakhir)</small>
+                    </div>
+                    <div class="btn-group btn-group-sm">
+                      <button type="button" id="adm-btn-ch-complaint" class="btn btn-outline-secondary active" onclick="switchAdminChart('complaint')">Pengaduan</button>
+                      <button type="button" id="adm-btn-ch-traffic" class="btn btn-outline-secondary" onclick="switchAdminChart('traffic')">Traffic Web</button>
+                    </div>
+                  </div>
+                  <div style="position:relative;height:285px;">
+                    <canvas id="chart-monthly"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4">
+                <div class="dash-panel">
+                  <h6 class="fw-bold mb-3">Traffic Perangkat &amp; Top Kategori</h6>
+                  <div id="adm-traffic-devices" class="mb-3 pb-3 border-bottom"></div>
+                  <div class="small fw-semibold text-muted mb-2">Kategori Terbanyak</div>
+                  <div id="adm-top-categories"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Baris Bawah -->
+            <div class="row g-3">
+              <div class="col-xl-8">
+                <div class="dash-panel">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold mb-0">Pengaduan Terbaru</h6>
+                    <a href="javascript:void(0)" class="small text-decoration-none fw-semibold" style="color:var(--teal-primary);" onclick="switchAdmTab('adm-tab-complaints')">Lihat semua</a>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                      <thead class="table-light">
+                        <tr><th>Tiket</th><th>Pelapor</th><th>Tanggal</th><th>Status</th><th>Kategori</th></tr>
+                      </thead>
+                      <tbody id="adm-recent-complaints"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4">
+                <div class="dash-panel">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0">Aktivitas Terbaru</h6>
+                    <a href="javascript:void(0)" class="small text-decoration-none fw-semibold" style="color:var(--teal-primary);" onclick="switchAdmTab('adm-tab-activity')">Semua log</a>
+                  </div>
+                  <div id="adm-recent-activity"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: MANAJEMEN PENGADUAN -->
+          <div id="adm-tab-complaints" class="adm-tab d-none">
+            <div class="dash-panel">
+              <h5 class="fw-bold mb-3">Manajemen Pengaduan</h5>
+              <div class="row g-2 mb-3">
+                <div class="col-md-3"><input type="text" id="adm-flt-search" class="form-control form-control-sm" placeholder="Cari tiket / pelapor / judul..."></div>
+                <div class="col-md-2"><select id="adm-flt-kategori" class="form-select form-select-sm"><option value="">Semua Kategori</option></select></div>
+                <div class="col-md-2"><select id="adm-flt-status" class="form-select form-select-sm"><option value="">Semua Status</option></select></div>
+                <div class="col-md-2"><input type="date" id="adm-flt-start" class="form-control form-control-sm"></div>
+                <div class="col-md-2"><input type="date" id="adm-flt-end" class="form-control form-control-sm"></div>
+                <div class="col-md-1 d-grid"><button class="btn btn-gov btn-sm" onclick="loadComplaintTable('adm')"><i class="bi bi-funnel"></i></button></div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle small">
+                  <thead class="table-light">
+                    <tr><th>Tiket</th><th>Tanggal</th><th>Pelapor</th><th>Kategori</th><th>Judul</th><th>Status</th><th>Operator</th><th>Aksi</th></tr>
+                  </thead>
+                  <tbody id="adm-table-tbody"></tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <small id="adm-page-info" class="text-muted"></small>
+                <div id="adm-pagination" class="btn-group btn-group-sm"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: MANAJEMEN PENGGUNA -->
+          <div id="adm-tab-users" class="adm-tab d-none">
+            <div class="dash-panel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Daftar Akun Pengguna</h5>
+                <button class="btn btn-gov btn-sm" onclick="openUserModal()"><i class="bi bi-person-plus me-1"></i>Tambah Akun</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle small">
+                  <thead class="table-light">
+                    <tr><th>ID</th><th>Nama</th><th>Username</th><th>Role</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr>
+                  </thead>
+                  <tbody id="adm-users-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: LAPORAN LENGKAP -->
+          <div id="adm-tab-report" class="adm-tab d-none">
+            <div class="dash-panel">
+              <h5 class="fw-bold mb-3">Laporan Rekap Pengaduan</h5>
+              <div class="row g-2 mb-3 no-print">
+                <div class="col-md-2">
+                  <select id="adm-rep-periode" class="form-select form-select-sm" onchange="toggleCustomDate('adm-rep')">
+                    <option value="harian">Harian</option>
+                    <option value="mingguan">Mingguan</option>
+                    <option value="bulanan" selected>Bulanan</option>
+                    <option value="tahunan">Tahunan</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </div>
+                <div class="col-md-2 d-none" id="adm-rep-start-wrap"><input type="date" id="adm-rep-start" class="form-control form-control-sm"></div>
+                <div class="col-md-2 d-none" id="adm-rep-end-wrap"><input type="date" id="adm-rep-end" class="form-control form-control-sm"></div>
+                <div class="col-md-2"><select id="adm-rep-operator" class="form-select form-select-sm"><option value="">Semua Operator</option></select></div>
+                <div class="col-md-2"><select id="adm-rep-kategori" class="form-select form-select-sm"><option value="">Semua Kategori</option></select></div>
+                <div class="col-md-2"><select id="adm-rep-status" class="form-select form-select-sm"><option value="">Semua Status</option></select></div>
+                <div class="col-12 d-flex gap-2 flex-wrap pt-1">
+                  <button class="btn btn-gov btn-sm" onclick="generateReport('adm')"><i class="bi bi-search me-1"></i>Tampilkan</button>
+                  <button class="btn btn-secondary btn-sm" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak</button>
+                  <button class="btn btn-success btn-sm" onclick="exportReportExcel('adm')"><i class="bi bi-file-earmark-excel me-1"></i>Export Excel</button>
+                  <button class="btn btn-danger btn-sm" onclick="exportReportPDF('adm')"><i class="bi bi-file-earmark-pdf me-1"></i>Export PDF</button>
+                </div>
+              </div>
+              <div id="adm-rep-summary" class="row g-2 mb-3"></div>
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm small">
+                  <thead class="table-light">
+                    <tr><th>No</th><th>Tiket</th><th>Tanggal</th><th>Pelapor</th><th>Kategori</th><th>Judul</th><th>Status</th><th>Operator</th></tr>
+                  </thead>
+                  <tbody id="adm-rep-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: LOG AKTIVITAS -->
+          <div id="adm-tab-activity" class="adm-tab d-none">
+            <div class="dash-panel">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-activity me-2" style="color:var(--teal-primary);"></i>Log Aktivitas Sistem</h5>
+                <button class="btn btn-sm btn-outline-secondary" onclick="loadActivityLogs('adm')"><i class="bi bi-arrow-clockwise me-1"></i>Muat Ulang</button>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-md-5"><input type="text" id="adm-act-search" class="form-control form-control-sm" placeholder="Cari pengguna, tiket, atau keterangan..."></div>
+                <div class="col-md-4">
+                  <select id="adm-act-filter" class="form-select form-select-sm">
+  <option value="">Semua Aksi</option>
+  <option value="LOGIN">LOGIN</option>
+  <option value="LOGOUT">LOGOUT</option>
+  <option value="LOGIN_GAGAL">LOGIN_GAGAL</option>
+  <option value="LOGIN_BLOCKED">LOGIN_BLOCKED</option>
+  <option value="PENGADUAN_BARU">PENGADUAN_BARU</option>
+  <option value="TINDAK_LANJUT">TINDAK_LANJUT</option>
+  <option value="EDIT_PENGADUAN">EDIT_PENGADUAN</option>
+  <option value="HAPUS_PENGADUAN">HAPUS_PENGADUAN</option>
+  <option value="KELOLA_USER">KELOLA_USER</option>
+  <option value="UBAH_PENGATURAN">UBAH_PENGATURAN</option>
+  <option value="BACKUP_DB">BACKUP_DB</option>
+</select>
+                </div>
+                <div class="col-md-3 d-grid"><button class="btn btn-gov btn-sm" onclick="loadActivityLogs('adm')">Filter Log</button></div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover table-sm small align-middle mb-0">
+                  <thead class="table-light">
+                    <tr><th>Waktu</th><th>Pengguna</th><th>Role</th><th>Aksi</th><th>Target</th><th>Keterangan</th></tr>
+                  </thead>
+                  <tbody id="adm-activity-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: PENGATURAN APLIKASI -->
+          <div id="adm-tab-settings" class="adm-tab d-none">
+            <div class="dash-panel">
+              <h5 class="fw-bold mb-3">Pengaturan Instansi &amp; Konfigurasi WhatsApp API</h5>
+              <form onsubmit="handleSaveSettings(event)">
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label small fw-semibold">Nama Instansi</label><input type="text" id="cfg-nama" class="form-control" required></div>
+                  <div class="col-md-6"><label class="form-label small fw-semibold">URL Logo Instansi (Opsional)</label><input type="url" id="cfg-logo" class="form-control" placeholder="https://.../logo.png"></div>
+                  <div class="col-md-6"><label class="form-label small fw-semibold">Alamat Kantor</label><input type="text" id="cfg-alamat" class="form-control"></div>
+                  <div class="col-md-6"><label class="form-label small fw-semibold">Nomor WhatsApp Operator</label><input type="text" id="cfg-wa-op" class="form-control" placeholder="6281234567890"></div>
+                  <div class="col-12"><label class="form-label small fw-semibold">Daftar Kategori Pengaduan (satu kategori per baris)</label><textarea id="cfg-kategori" class="form-control" rows="5"></textarea></div>
+                  <div class="col-12"><hr class="my-1"><h6 class="fw-bold text-success mb-0"><i class="bi bi-whatsapp me-2"></i>Integrasi WhatsApp API (Script Properties)</h6></div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Provider WhatsApp</label>
+                    <select id="cfg-wa-provider" class="form-select">
+                      <option value="cloud_api">WhatsApp Cloud API (Meta)</option>
+                      <option value="fonnte">Fonnte Gateway</option>
+                      <option value="custom">Custom Gateway (JSON POST)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4"><label class="form-label small fw-semibold">Phone Number ID (Cloud API)</label><input type="text" id="cfg-wa-phoneid" class="form-control"></div>
+                  <div class="col-md-4"><label class="form-label small fw-semibold">Endpoint URL (Opsional)</label><input type="url" id="cfg-wa-url" class="form-control"></div>
+                  <div class="col-md-6"><label class="form-label small fw-semibold">Token API Baru <span id="cfg-token-status" class="badge bg-secondary ms-1"></span></label><input type="password" id="cfg-wa-token" class="form-control" placeholder="Kosongkan jika tidak mengubah token"></div>
+                  <div class="col-md-6"><label class="form-label small fw-semibold">ID Folder Google Drive Lampiran</label><input type="text" id="cfg-drive-id" class="form-control"></div>
+                  <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" id="btn-save-cfg" class="btn btn-gov"><i class="bi bi-save me-1"></i>Simpan Pengaturan</button>
+                    <button type="button" class="btn btn-outline-success" onclick="handleTestWA()"><i class="bi bi-send-check me-1"></i>Uji Kirim WhatsApp</button>
+                    <button type="button" id="btn-backup-db" class="btn btn-outline-primary" onclick="handleBackupDatabase()">
+  <i class="bi bi-cloud-arrow-down me-1"></i>Backup Database ke Drive
+</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB 7: LOG NOTIFIKASI WA -->
+          <div id="adm-tab-logs" class="adm-tab d-none">
+            <div class="dash-panel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Log Status Pengiriman Notifikasi WhatsApp</h5>
+                <button class="btn btn-sm btn-outline-secondary" onclick="loadWaLogs()"><i class="bi bi-arrow-clockwise me-1"></i>Muat Ulang</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover table-sm small align-middle">
+                  <thead class="table-light">
+                    <tr><th>Tanggal</th><th>Tiket</th><th>Nomor Tujuan</th><th>Status</th><th>Respons API</th></tr>
+                  </thead>
+                  <tbody id="adm-logs-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. MODAL GLOBAL (DETAIL, EDIT PENGADUAN, USER)
+       ========================================================= -->
+  <!-- MODAL DETAIL & TINDAK LANJUT (OPERATOR & ADMIN) -->
+  <div class="modal fade" id="modalDetailPengaduan" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header text-white" style="background:linear-gradient(135deg,#0d8f9f,#097280);">
+          <h6 class="modal-title fw-bold"><i class="bi bi-file-text me-2"></i>Detail &amp; Tindak Lanjut Pengaduan</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="det-info-box" class="bg-light p-3 rounded border small mb-3"></div>
+          <form id="form-followup" onsubmit="handleFollowUpSubmit(event)" class="border rounded p-3 mb-4">
+            <h6 class="fw-bold mb-3" style="color:var(--teal-primary);">Form Tindak Lanjut</h6>
+            <input type="hidden" id="fu-tiket">
+            <div class="row g-2">
+              <div class="col-md-5">
+                <label class="form-label small fw-semibold">Ubah Status</label>
+                <select id="fu-status" class="form-select form-select-sm" required></select>
+              </div>
+              <div class="col-md-7">
+                <label class="form-label small fw-semibold">Keterangan Penyelesaian (Opsional)</label>
+                <input type="text" id="fu-selesai" class="form-control form-control-sm" placeholder="Diisi jika pengaduan selesai/ditolak">
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Catatan Tindak Lanjut <span class="text-danger">*</span></label>
+                <textarea id="fu-catatan" class="form-control form-control-sm" rows="3" required placeholder="Tuliskan hasil verifikasi atau tindakan yang dilakukan..."></textarea>
+              </div>
+              <div class="col-12 pt-1">
+                <button type="submit" id="btn-fu-save" class="btn btn-gov btn-sm"><i class="bi bi-check2-square me-1"></i>Simpan Tindak Lanjut</button>
+              </div>
+            </div>
+          </form>
+          <h6 class="fw-bold mb-2">Riwayat Penanganan</h6>
+          <div id="det-timeline" class="timeline small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT PENGADUAN (KHUSUS ADMIN) -->
+  <div class="modal fade" id="modalEditPengaduan" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Edit Data Pengaduan</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="handleAdminEditSubmit(event)">
+          <div class="modal-body row g-2 small">
+            <input type="hidden" id="ed-tiket">
+            <div class="col-md-6"><label class="form-label">Nama Pelapor</label><input type="text" id="ed-nama" class="form-control form-control-sm" required></div>
+            <div class="col-md-6"><label class="form-label">Nomor WhatsApp</label><input type="text" id="ed-wa" class="form-control form-control-sm" required></div>
+            <div class="col-md-6"><label class="form-label">Kategori</label><select id="ed-kategori" class="form-select form-select-sm"></select></div>
+            <div class="col-md-6"><label class="form-label">Status</label><select id="ed-status" class="form-select form-select-sm"></select></div>
+            <div class="col-12"><label class="form-label">Alamat / Patokan</label><input type="text" id="ed-alamat" class="form-control form-control-sm"></div>
+            <div class="col-12"><label class="form-label">Lokasi Kejadian (Tag Google Maps)</label><input type="text" id="ed-lokasi" class="form-control form-control-sm"></div>
+            <div class="col-12"><label class="form-label">Judul</label><input type="text" id="ed-judul" class="form-control form-control-sm" required></div>
+            <div class="col-12"><label class="form-label">Isi Pengaduan</label><textarea id="ed-isi" class="form-control form-control-sm" rows="4" required></textarea></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-gov btn-sm">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT USER (ADMIN) -->
+  <div class="modal fade" id="modalUserForm" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 id="user-modal-title" class="modal-title fw-bold">Tambah Pengguna</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="handleSaveUser(event)">
+          <div class="modal-body small">
+            <input type="hidden" id="usr-id">
+            <div class="mb-2"><label class="form-label">Nama Lengkap</label><input type="text" id="usr-nama" class="form-control form-control-sm" required></div>
+            <div class="mb-2"><label class="form-label">Username</label><input type="text" id="usr-username" class="form-control form-control-sm" required></div>
+           <div class="mb-2" id="usr-pass-wrap">
+  <label class="form-label">Password (min. 8 karakter, huruf &amp; angka)</label>
+  <div class="input-group input-group-sm">
+    <input type="password" id="usr-password" class="form-control" autocomplete="new-password">
+    <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('usr-password')" aria-label="Tampilkan password">
+      <i class="bi bi-eye"></i>
+    </button>
+  </div>
+</div>
+            <div class="mb-2">
+              <label class="form-label">Role</label>
+              <select id="usr-role" class="form-select form-select-sm">
+                <option value="Operator">Operator</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Status Akun</label>
+              <select id="usr-status" class="form-select form-select-sm">
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-gov btn-sm">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+ <!-- CDN Libraries Inti (Leaflet, XLSX, & jsPDF di-lazy-load saat dibutuhkan) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+ <script src="script.js"></script>
+</body>
+</html>
