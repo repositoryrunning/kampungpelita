@@ -754,13 +754,6 @@ async function loadPublicConfiguration() {
     setTxt('info-alamat', res.data.alamat || '-');
     setTxt('footer-alamat', res.data.alamat || 'Kantor Layanan Pengaduan');
 
-    const firstWa = res.data.kontakWa ? String(res.data.kontakWa).split(',')[0].trim() : '';
-    if (firstWa) {
-      setTxt('info-wa', '+' + firstWa);
-      setTxt('footer-wa', '+' + firstWa);
-      setTxt('nav-wa-text', '+' + firstWa);
-    }
-
     if (res.data.logo && isSafeHttpUrl(res.data.logo)) {
       const img = document.getElementById('pub-logo');
       if (img) {
