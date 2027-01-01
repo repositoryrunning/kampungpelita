@@ -22,7 +22,7 @@
     <nav class="navbar navbar-expand-lg navbar-landing sticky-top">
       <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-3 text-decoration-none" href="javascript:void(0)" onclick="showPublicPage('sec-beranda')">
-          <img id="pub-logo" src="" alt="Logo" class="logo-img d-none">
+          <img id="pub-logo" alt="Logo" class="logo-img d-none">
           <svg id="pub-logo-svg" xmlns="http://www.w3.org/2000/svg" width="40" height="52" viewBox="244 0 536 724" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22)); flex-shrink:0;">
             <defs>
               <linearGradient id="green" x2="0" y2="1"><stop stop-color="#00ad38"/><stop offset="1" stop-color="#009b31"/></linearGradient>
@@ -543,10 +543,10 @@
                   <div class="mint-field-group mb-0">
                     <label class="mint-label" for="inp-wa">
                       <span>NO. WA PELAPOR *</span>
-                      <span class="mint-label-hint">8–12 angka</span>
+                      <span class="mint-label-hint">8–15 angka</span>
                     </label>
-                    <input type="tel" id="inp-wa" class="mint-input" inputmode="numeric" required maxlength="12" placeholder="Contoh: 08123456789" oninput="validateWaDigitsInput(this)">
-                    <div id="err-wa" class="small text-danger mt-1 d-none">Nomor WA wajib 8 sampai 12 digit angka.</div>
+                    <input type="tel" id="inp-wa" class="mint-input" inputmode="numeric" required maxlength="15" placeholder="Contoh: 081234567890" oninput="validateWaDigitsInput(this)">
+                    <div id="err-wa" class="small text-danger mt-1 d-none">Nomor WA wajib 8 sampai 15 digit angka.</div>
                   </div>
                 </div>
               </div>
@@ -743,7 +743,7 @@
                 <div class="p-4 rounded-4 border bg-white h-100">
                   <h6 class="fw-bold mb-3">Panduan &amp; Ketentuan Pengaduan</h6>
                   <ul class="small text-muted mb-3 ps-3">
-                    <li class="mb-2">Isi nama lengkap pelapor, nomor WA aktif (8–12 angka), serta tandai titik lokasi kejadian di Google Maps.</li>
+                    <li class="mb-2">Isi nama lengkap pelapor, nomor WA aktif (8–15 angka), serta tandai titik lokasi kejadian di Google Maps.</li>
                     <li class="mb-2">Unggah minimal 3 foto dan maksimal 5 foto kondisi lokasi; ukuran foto otomatis dikompresi oleh sistem.</li>
                     <li class="mb-2">Catat <strong>Nomor Tiket</strong> yang muncul setelah pengiriman untuk melacak perkembangan laporan.</li>
                   </ul>
@@ -818,7 +818,7 @@
             <div class="input-group">
               <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
               <input type="password" id="login-password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
-              <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('login-password')" aria-label="Tampilkan password">
+              <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('login-password', this)" aria-label="Tampilkan password">
                 <i class="bi bi-eye"></i>
               </button>
             </div>
@@ -858,18 +858,18 @@
 
         <nav class="pb-3 flex-grow-1 overflow-auto">
           <div class="side-group-label">Utama</div>
-          <a class="side-link active" onclick="switchOpTab('op-tab-stats', this)">
+          <a class="side-link active" data-tab="op-tab-stats" onclick="switchOpTab('op-tab-stats', this)">
             <span class="side-left"><i class="bi bi-grid-1x2"></i> Dashboard</span>
           </a>
-          <a class="side-link" onclick="switchOpTab('op-tab-data', this)">
+          <a class="side-link" data-tab="op-tab-data" onclick="switchOpTab('op-tab-data', this)">
             <span class="side-left"><i class="bi bi-inboxes"></i> Data Pengaduan</span>
             <span id="op-side-pending" class="badge rounded-pill bg-danger d-none">0</span>
           </a>
           <div class="side-group-label">Monitoring</div>
-          <a class="side-link" onclick="switchOpTab('op-tab-report', this)">
+          <a class="side-link" data-tab="op-tab-report" onclick="switchOpTab('op-tab-report', this)">
             <span class="side-left"><i class="bi bi-file-earmark-bar-graph"></i> Laporan</span>
           </a>
-          <a class="side-link" onclick="switchOpTab('op-tab-activity', this)">
+          <a class="side-link" data-tab="op-tab-activity" onclick="switchOpTab('op-tab-activity', this)">
             <span class="side-left"><i class="bi bi-activity"></i> Log Aktivitas</span>
           </a>
         </nav>
@@ -1115,30 +1115,30 @@
 
         <nav class="pb-3 flex-grow-1 overflow-auto">
           <div class="side-group-label">Utama</div>
-          <a class="side-link active" onclick="switchAdmTab('adm-tab-stats', this)">
+          <a class="side-link active" data-tab="adm-tab-stats" onclick="switchAdmTab('adm-tab-stats', this)">
             <span class="side-left"><i class="bi bi-grid-1x2"></i> Dashboard</span>
           </a>
-          <a class="side-link" onclick="switchAdmTab('adm-tab-complaints', this)">
+          <a class="side-link" data-tab="adm-tab-complaints" onclick="switchAdmTab('adm-tab-complaints', this)">
             <span class="side-left"><i class="bi bi-inboxes"></i> Data Pengaduan</span>
             <span id="adm-side-pending" class="badge rounded-pill bg-danger d-none">0</span>
           </a>
 
           <div class="side-group-label">Manajemen</div>
-          <a class="side-link" onclick="switchAdmTab('adm-tab-users', this)">
+          <a class="side-link" data-tab="adm-tab-users" onclick="switchAdmTab('adm-tab-users', this)">
             <span class="side-left"><i class="bi bi-people"></i> Pengguna</span>
           </a>
-          <a class="side-link" onclick="switchAdmTab('adm-tab-report', this)">
+          <a class="side-link" data-tab="adm-tab-report" onclick="switchAdmTab('adm-tab-report', this)">
             <span class="side-left"><i class="bi bi-file-earmark-bar-graph"></i> Laporan</span>
           </a>
-          <a class="side-link" onclick="switchAdmTab('adm-tab-activity', this)">
+          <a class="side-link" data-tab="adm-tab-activity" onclick="switchAdmTab('adm-tab-activity', this)">
             <span class="side-left"><i class="bi bi-activity"></i> Log Aktivitas</span>
           </a>
 
           <div class="side-group-label">Sistem</div>
-          <a class="side-link" onclick="switchAdmTab('adm-tab-settings', this)">
+          <a class="side-link" data-tab="adm-tab-settings" onclick="switchAdmTab('adm-tab-settings', this)">
             <span class="side-left"><i class="bi bi-sliders"></i> Pengaturan</span>
           </a>
-          <a class="side-link" onclick="switchAdmTab('adm-tab-logs', this)">
+          <a class="side-link" data-tab="adm-tab-logs" onclick="switchAdmTab('adm-tab-logs', this)">
             <span class="side-left"><i class="bi bi-whatsapp"></i> Log Notifikasi WA</span>
           </a>
         </nav>
@@ -1572,7 +1572,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
-            <button type="submit" class="btn btn-gov btn-sm">Simpan Perubahan</button>
+            <button type="submit" id="btn-ed-save" class="btn btn-gov btn-sm">Simpan Perubahan</button>
           </div>
         </form>
       </div>
@@ -1596,7 +1596,7 @@
   <label class="form-label">Password (min. 8 karakter, huruf &amp; angka)</label>
   <div class="input-group input-group-sm">
     <input type="password" id="usr-password" class="form-control" autocomplete="new-password">
-    <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('usr-password')" aria-label="Tampilkan password">
+    <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('usr-password', this)" aria-label="Tampilkan password">
       <i class="bi bi-eye"></i>
     </button>
   </div>
@@ -1618,7 +1618,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
-            <button type="submit" class="btn btn-gov btn-sm">Simpan</button>
+            <button type="submit" id="btn-usr-save" class="btn btn-gov btn-sm">Simpan</button>
           </div>
         </form>
       </div>
